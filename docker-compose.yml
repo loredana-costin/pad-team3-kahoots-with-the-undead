@@ -893,6 +893,9 @@ services:
       QUEUE_STORE_DSN: "host=broker-db-1,broker-db-2,broker-db-3 port=5432 dbname=broker_db user=${BROKER_DB_USER:-postgres} password=${BROKER_DB_PASSWORD:-postgres}"
       DB_FAILOVER_WAIT_SECONDS: 45
       QUEUE_STORE_PATH: /app/data/messages.db
+      # A saga step that can't be reached is retried 7 times (0.5 s doubling, about 30 s in all) before it is
+      # compensated: long enough for a replica restart or a broker restart to let the saga carry on.
+      SAGA_STEP_MAX_ATTEMPTS: 7
     volumes:
       - broker_data:/app/data
     ports:
